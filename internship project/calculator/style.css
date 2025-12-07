@@ -1,0 +1,165 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 320px;
+            background-color: #000;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 102, 0, 0.2);
+            padding: 25px;
+            animation: slideUp 0.5s ease-out;
+            border: 1px solid #333;
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+        }
+
+        #inputBox {
+            width: 100%;
+            height: 80px;
+            border: none;
+            border-radius: 12px;
+            background-color: #111;
+            color: #fff;
+            font-size: 32px;
+            text-align: right;
+            padding: 0 20px;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .row {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        button {
+            flex: 1;
+            height: 65px;
+            margin: 0 5px;
+            border: none;
+            border-radius: 12px;
+            font-size: 22px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Number buttons */
+        button:not(.operator) {
+            background-color: #333;
+            color: #fff;
+        }
+
+        button:not(.operator):hover {
+            background-color: #444;
+        }
+
+        /* Operator buttons */
+        .operator {
+            background-color: #ff6600;
+            color: #fff;
+        }
+
+        .operator:hover {
+            background-color: #ff8533;
+        }
+
+        /* Special buttons (AC and DEL) */
+        .row:first-child .operator {
+            background-color: #a6a6a6;
+            color: #000;
+        }
+
+        .row:first-child .operator:hover {
+            background-color: #bfbfbf;
+        }
+
+        /* Equal button */
+        .row:last-child .operator {
+            background-color: #ff6600;
+            color: #fff;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes buttonPress {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.92); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(255, 102, 0, 0.7); }
+            50% { box-shadow: 0 0 20px rgba(255, 102, 0, 0.9); }
+            100% { box-shadow: 0 0 5px rgba(255, 102, 0, 0.7); }
+        }
+
+        button.pressed {
+            animation: buttonPress 0.15s ease;
+        }
+
+        .container {
+            animation: glow 3s infinite alternate;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .container {
+                max-width: 280px;
+                padding: 20px;
+            }
+            
+            #inputBox {
+                height: 70px;
+                font-size: 28px;
+            }
+            
+            button {
+                height: 60px;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .container {
+                max-width: 250px;
+                padding: 15px;
+            }
+            
+            #inputBox {
+                height: 60px;
+                font-size: 24px;
+            }
+            
+            button {
+                height: 55px;
+                font-size: 18px;
+            }
+        }
